@@ -23,15 +23,30 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
-    template: `%s | ${DATA.name}`,
+    default: "Sahil Kumar – Software & ML Developer",
+    template: `%s | Sahil Kumar`,
   },
-  description: DATA.description,
+  description:
+    "Portfolio of Sahil Kumar, MCA student at PES University building web applications and machine learning projects.",
+  keywords: [
+    "Sahil Kumar",
+    "Software Engineer",
+    "ML Developer",
+    "Machine Learning",
+    "Next.js",
+    "React",
+    "FastAPI",
+    "Spring Boot",
+    "Bengaluru",
+  ],
+  authors: [{ name: "Sahil Kumar" }],
+  creator: "Sahil Kumar",
   openGraph: {
-    title: `${DATA.name}`,
-    description: DATA.description,
+    title: "Sahil Kumar – Software & ML Developer",
+    description:
+      "MCA student building web apps and machine learning projects. Full-stack development & AI/ML research.",
     url: DATA.url,
-    siteName: `${DATA.name}`,
+    siteName: "Sahil Kumar Portfolio",
     locale: "en_US",
     type: "website",
   },
@@ -47,12 +62,13 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: `${DATA.name}`,
+    title: "Sahil Kumar – Software & ML Developer",
+    description:
+      "MCA student building web apps and machine learning projects. Full-stack development & AI/ML research.",
     card: "summary_large_image",
   },
-  verification: {
-    google: "",
-    yandex: "",
+  icons: {
+    icon: "/favicon.ico",
   },
 };
 
@@ -65,14 +81,14 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased relative",
+          "min-h-screen bg-background font-sans antialiased relative selection:bg-primary/20",
           geist.variable,
           geistMono.variable
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="light">
           <TooltipProvider delayDuration={0}>
-            <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
+            <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0 pointer-events-none">
               <FlickeringGrid
                 className="h-full w-full"
                 squareSize={2}
@@ -83,7 +99,7 @@ export default function RootLayout({
                 }}
               />
             </div>
-            <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
+            <div className="relative z-10 max-w-2xl mx-auto py-12 pb-28 sm:py-24 px-4 sm:px-6">
               {children}
             </div>
             <Navbar />
